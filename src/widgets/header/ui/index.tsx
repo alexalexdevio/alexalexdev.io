@@ -1,4 +1,4 @@
-import { ToogleTheme } from "@/features/toogle-theme/ui";
+import { ToggleTheme } from "@/features/toggle-theme/ui";
 import { siteConfig } from "@/shared/config";
 import { buttonStyles, Container, IconButton, Logo, MenuIcon } from "@/shared/ui";
 
@@ -15,7 +15,7 @@ export function Header() {
         </a>
 
         <div className="flex items-center gap-2.5">
-          <ToogleTheme />
+          <ToggleTheme />
 
           <a href={siteConfig.links.telegram} className={buttonStyles()}>
             Message me

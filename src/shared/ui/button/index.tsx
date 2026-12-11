@@ -2,8 +2,8 @@ import { cn } from "@/shared/lib";
 import { ButtonProps, Size, StyleOptions, Variant } from "./types";
 
 const baseStyles =
-  "inline-flex cursor pointer items-center justify-center pag-2.5 rounded-full font medium" +
-  "no-underline disabled:point-events-none disabled:opacity-50";
+  "inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full font-medium" + " " +
+  "no-underline disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary: 'bg-pill text-pill-foreground',

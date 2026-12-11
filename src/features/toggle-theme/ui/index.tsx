@@ -3,7 +3,7 @@
 import { IconButton, MoonIcon, SunIcon } from "@/shared/ui";
 import { useTheme } from "next-themes";
 
-export function ToogleTheme() {
+export function ToggleTheme() {
   const { resolvedTheme, setTheme } = useTheme()
 
   return (

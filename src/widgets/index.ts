@@ -1,2 +1,9 @@
 export { Header } from "./header/ui";
-
+export { Hero } from "./hero/ui";
+export { Projects } from "./projects/ui";
+export { Experience } from "./experience/ui";
+export { Stack } from "./stack/ui";
+export { Faq } from "./faq/ui";
+export { LetsTalk } from "./lets-talk/ui";
+export { Contact } from "./contact/ui";
+export { DotCursor } from "./dot-cursor";

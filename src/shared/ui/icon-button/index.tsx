@@ -1,7 +1,7 @@
 import { cn } from "@/shared/lib";
-import { ButtonHTMLAttributes } from "react";
+import { ComponentPropsWithRef } from "react";
 
-export function IconButton({ className, type = "button", ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+export function IconButton({ className, type = "button", ...props }: ComponentPropsWithRef<"button">) {
   return (
     <button
       type={type}

@@ -20,6 +20,8 @@
   --code-foreground: #1a1a1a;
   --accent-line: #000000;
   --device: #0a0a0a;
+  --device-ring: #0a0a0a;
+  --danger: #c2412d;
 }
 
 .dark {
@@ -40,6 +42,8 @@
   --code-foreground: #e6e6e6;
   --accent-line: #ffd84d;
   --device: #262626;
+  --device-ring: #3a3a3a;
+  --danger: #ff9a8a;
 }
 
 @theme inline {
@@ -60,6 +64,8 @@
   --color-code-foreground: var(--code-foreground);
   --color-accent-line: var(--accent-line);
   --color-device: var(--device);
+  --color-device-ring: var(--device-ring);
+  --color-danger: var(--danger);
 
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -73,6 +79,18 @@
   --container-page: 1600px;
 
   --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  /* Жовта крапка «Open to remote roles»: пульс + мерехтіння */
+  --animate-blink: blink-pulse 2.2s ease-out infinite, twinkle 2.2s ease-in-out infinite;
+
+  @keyframes blink-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 216 77 / 0.6);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 9px rgb(255 216 77 / 0);
+    }
+  }
 
   @keyframes twinkle {
     0%,
@@ -106,6 +124,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
     transition:
       background-color 300ms ease,
       color 300ms ease;
@@ -120,6 +139,386 @@
     outline: 2px solid currentColor;
     outline-offset: 4px;
     border-radius: 9999px;
+  }
+}
+
+@layer components {
+  /* Повноекранне меню: коло розкривається з кнопки (GSAP анімує --menu-r) */
+  .site-menu {
+    clip-path: circle(calc(var(--menu-r, 0) * 1%) at var(--menu-x, calc(100% - 52px)) var(--menu-y, 42px));
+  }
+
+  .menu-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: clamp(76px, 12vh, 136px);
+    padding: 0 4px;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: color 0.35s ease;
+  }
+
+  .menu-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .menu-item:hover,
+  .menu-item:focus-visible {
+    color: #000;
+  }
+
+  .menu-item:hover::before,
+  .menu-item:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .menu-item__label {
+    font-size: clamp(44px, 8.4vw, 120px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .menu-item:hover .menu-item__label,
+  .menu-item:focus-visible .menu-item__label {
+    transform: translateX(clamp(12px, 2vw, 32px));
+  }
+
+  .menu-item__meta {
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: right;
+    opacity: 0.65;
+    padding-right: clamp(8px, 1.5vw, 24px);
+    transition: opacity 0.3s ease;
+  }
+
+  .menu-item:hover .menu-item__meta {
+    opacity: 1;
+  }
+
+  @media (max-width: 600px) {
+    .menu-item__meta {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  /* Скриншот проєкту: вуаль зникає, картинка наближається */
+  .shot img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .shot__veil {
+    transition: opacity 0.35s ease;
+  }
+
+  .shot:hover .shot__veil,
+  .shot:focus-visible .shot__veil {
+    opacity: 0;
+  }
+
+  .shot:hover img,
+  .shot:focus-visible img {
+    transform: scale(1.025);
+  }
+
+  @media (hover: none) {
+    .shot__veil {
+      opacity: 0.55;
+    }
+  }
+
+  /* Hero: сцена з трьома телефонами */
+  .hero-stage {
+    margin-inline: calc(50% - 50vw + clamp(12px, 2vw, 24px));
+    height: clamp(480px, 46vw, 820px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    justify-content: safe center;
+    gap: clamp(20px, 3vw, 44px);
+    padding: 0 clamp(20px, 3vw, 44px);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hero-phone {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    margin-top: 120px;
+  }
+
+  .hero-phone--center {
+    margin-top: 56px;
+  }
+
+  .device {
+    width: 304px;
+    height: 628px;
+    padding: 10px;
+    background: var(--device);
+    box-shadow: 0 0 0 1px var(--device-ring);
+    border-radius: 54px;
+    transition: border-radius 400ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 300ms ease;
+  }
+
+  .device__screen {
+    position: relative;
+    width: 284px;
+    height: 608px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 44px;
+    transition: border-radius 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .device__cutout {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 50%;
+    width: 92px;
+    height: 28px;
+    transform: translateX(-50%);
+    background: #000;
+    border-radius: 999px;
+    transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1), height 400ms ease;
+  }
+
+  .device[data-platform="android"] {
+    border-radius: 30px;
+  }
+
+  .device[data-platform="android"] .device__screen {
+    border-radius: 20px;
+  }
+
+  .device[data-platform="android"] .device__cutout {
+    width: 12px;
+    height: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      justify-content: center;
+      scroll-snap-type: none;
+    }
+
+    .hero-phone--center {
+      position: relative;
+      z-index: 2;
+      margin-top: 44px;
+    }
+
+    .hero-phone--side {
+      position: absolute;
+      top: 110px;
+      left: 50%;
+      margin: 0;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    .hero-phone--left {
+      transform: translateX(calc(-50% - 230px)) scale(0.86) rotate(-5deg);
+      transform-origin: bottom center;
+    }
+
+    .hero-phone--right {
+      transform: translateX(calc(-50% + 230px)) scale(0.86) rotate(5deg);
+      transform-origin: bottom center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-phone--center {
+      transform: scale(0.8);
+      transform-origin: top center;
+      margin-top: 28px;
+    }
+
+    .hero-phone--side {
+      top: 64px;
+    }
+
+    .hero-phone--left {
+      transform: translateX(calc(-50% - 132px)) scale(0.66) rotate(-8deg);
+      transform-origin: top center;
+    }
+
+    .hero-phone--right {
+      transform: translateX(calc(-50% + 132px)) scale(0.66) rotate(8deg);
+      transform-origin: top center;
+    }
+  }
+
+  /* Experience: хвилі повільно пливуть */
+  .wave {
+    animation: wave-drift 28s linear infinite;
+  }
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+@layer components {
+  /* Поля форми заявки */
+  .request-field {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--code);
+    color: var(--foreground);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .request-field:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(255 216 77 / 0.25);
+  }
+
+  .request-field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  textarea.request-field {
+    min-height: 120px;
+    resize: vertical;
+  }
+}
+
+@layer components {
+  /* Жовта точка-курсор: розмір і вигляд залежать від data-state */
+  .dot-cursor {
+    width: 12px;
+    height: 12px;
+    background: var(--color-accent);
+    color: #000;
+    transition:
+      width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0s;
+    border: 1px solid transparent;
+    /* тонкий обідок, щоб жовта точка не губилась на білому */
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+
+  .dot-cursor[data-state="link"] {
+    width: 6px;
+    height: 6px;
+  }
+
+  .dot-cursor[data-state="view"],
+  .dot-cursor[data-state="open"] {
+    width: 88px;
+    height: 88px;
+    background: rgb(10 10 10 / 0.35);
+    border-color: rgb(255 255 255 / 0.5);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .dot-cursor[data-state="write"] {
+    width: 120px;
+    height: 120px;
+    font-size: 17px;
+  }
+
+  .dot-cursor[data-state="hidden"] {
+    width: 0;
+    height: 0;
+    border-width: 0;
+  }
+
+  .dot-cursor__label {
+    animation: dot-label-in 0.3s ease both;
+  }
+
+  /* Поки є точка, системний курсор схований — крім полів вводу */
+  .has-dot-cursor,
+  .has-dot-cursor * {
+    cursor: none !important;
+  }
+
+  .has-dot-cursor :is(input, textarea, select, [contenteditable="true"]) {
+    cursor: text !important;
+  }
+}
+
+@keyframes dot-label-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Маски SplitText не обрізають виносні елементи літер (@, g, p) */
+[data-split] > div,
+#hero-title > div {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* Дуже вузькі екрани (<360px): ущільнюємо праву групу хедера, щоб нічого не вилазило за край */
+@media (max-width: 359px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-actions a {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+}
+
+/*
+ * Елементи з data-reveal ховаються до старту GSAP-анімації появи.
+ * Страховка: якщо JS не відпрацював, через 2.5s вони все одно з'являться
+ * (а без JS взагалі — див. <noscript> у layout.tsx).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    animation: reveal-fallback 0.01s linear 2.5s forwards;
+  }
+}
+
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
   }
 }
 

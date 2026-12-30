@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Мінімальний сервер у .next/standalone для Docker-образу
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },

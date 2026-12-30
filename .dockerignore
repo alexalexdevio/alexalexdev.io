@@ -1,0 +1,23 @@
+# Залежності та збірка: створюються всередині образу
+node_modules
+.next
+.swc
+out
+build
+coverage
+*.tsbuildinfo
+
+# Секрети: передаються під час запуску, а не в образ
+.env*
+*.pem
+
+# Не потрібне для збірки
+.git
+.gitignore
+.github
+.DS_Store
+npm-debug.log*
+Dockerfile
+.dockerignore
+compose.yaml
+AGENTS.md

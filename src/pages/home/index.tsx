@@ -1,10 +1,10 @@
-import { Contact, Experience, Faq, Header, Hero, LetsTalk, Projects, Stack } from "@/widgets"
+import { Contact, Experience, Faq, Header, Hero, LetsTalk, PhoneFlight, Projects, Stack } from "@/widgets"
 
 export const Home = () => {
   return (
     <>
       <Header />
-      <main>
+      <main className="relative">
         <Hero />
         <Projects />
         <Experience />
@@ -12,6 +12,7 @@ export const Home = () => {
         <Faq />
         <LetsTalk />
         <Contact />
+        <PhoneFlight />
       </main>
     </>
   )

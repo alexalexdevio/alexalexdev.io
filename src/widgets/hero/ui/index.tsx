@@ -6,7 +6,7 @@ import { useUnit } from 'effector-react';
 import { $platform, PlatformSwitch } from '@/features/switch-platform';
 import { cn } from '@/shared/lib';
 import { gsap, MOTION_OK, SplitText, useGSAP } from '@/shared/lib/gsap';
-import { buttonStyles, Container, StatusBadge } from '@/shared/ui';
+import { buttonStyles, Container, Device, StatusBadge } from '@/shared/ui';
 import { heroPhones } from '../config';
 
 export function Hero() {
@@ -45,14 +45,9 @@ export function Hero() {
           .from('[data-phone]', { yPercent: 35, opacity: 0, duration: 1.3, stagger: { each: 0.12, from: 'center' } }, 0.75)
           .fromTo('[data-hero="caption"]', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.2);
 
-        // Паралакс: бічні телефони підіймаються швидше за центральний.
+        // Паралакс бічних телефонів. Центральний відлітає в блок Vinblick (widgets/phone-flight).
         gsap.to('[data-phone="side"]', {
           yPercent: -10,
-          ease: 'none',
-          scrollTrigger: { trigger: '[data-hero="stage"]', start: 'top 60%', end: 'bottom top', scrub: true },
-        });
-        gsap.to('[data-phone="center"]', {
-          yPercent: -4,
           ease: 'none',
           scrollTrigger: { trigger: '[data-hero="stage"]', start: 'top 60%', end: 'bottom top', scrub: true },
         });
@@ -93,26 +88,16 @@ export function Hero() {
           {heroPhones.map((phone) => (
             <div
               key={phone.position}
+              data-flight={phone.position === 'center' ? 'from' : undefined}
               className={cn(
                 'hero-phone',
                 phone.position === 'center' ? 'hero-phone--center' : ['hero-phone--side', `hero-phone--${phone.position}`],
               )}
             >
               <div data-phone={phone.position === 'center' ? 'center' : 'side'}>
-                <div className="device" data-platform={platform}>
-                  <div className="device__screen">
-                    <span aria-hidden="true" className="device__cutout" />
-                    <div className="h-full bg-[#F5F6F8] pt-[46px]">
-                      <Image
-                        src={phone.image}
-                        alt={phone.alt}
-                        sizes="284px"
-                        loading="eager"
-                        className="block h-auto w-full"
-                      />
-                    </div>
-                  </div>
-                </div>
+                <Device platform={platform}>
+                  <Image src={phone.image} alt={phone.alt} sizes="284px" loading="eager" className="block h-auto w-full" />
+                </Device>
               </div>
             </div>
           ))}

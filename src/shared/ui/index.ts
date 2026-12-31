@@ -8,3 +8,4 @@ export {
 export { StatusBadge } from './status-badge';
 export { SectionTitle } from './section-title';
 export { Shot } from './shot';
+export { Device } from './device';

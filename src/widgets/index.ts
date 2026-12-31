@@ -7,3 +7,4 @@ export { Faq } from "./faq/ui";
 export { LetsTalk } from "./lets-talk/ui";
 export { Contact } from "./contact/ui";
 export { DotCursor } from "./dot-cursor";
+export { PhoneFlight } from "./phone-flight";

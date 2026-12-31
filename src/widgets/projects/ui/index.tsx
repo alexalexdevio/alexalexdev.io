@@ -48,10 +48,13 @@ export function Projects() {
                 <StatusBadge size="sm" className="[&>span]:[animation-delay:-0.7s]">{vinblick.app.status}</StatusBadge>
               </div>
               <div className="flex justify-center gap-[clamp(12px,2vw,20px)]">
-                {vinblick.app.shots.map((shot) => (
-                  <Shot key={shot.alt} className="w-[180px] min-w-0 flex-[0_1_180px] rounded-3xl border border-line">
-                    <Image src={shot.image} alt={shot.alt} sizes="180px" className="block h-auto w-full" />
-                  </Shot>
+                {vinblick.app.shots.map((shot, index) => (
+                  // Перший екран: сюди сідає телефон з Hero (widgets/phone-flight)
+                  <div key={shot.alt} data-flight={index === 0 ? 'to' : undefined} className="w-[180px] min-w-0 flex-[0_1_180px]">
+                    <Shot className="rounded-3xl border border-line">
+                      <Image src={shot.image} alt={shot.alt} sizes="180px" className="block h-auto w-full" />
+                    </Shot>
+                  </div>
                 ))}
               </div>
             </div>
